@@ -69,3 +69,59 @@ INSERT INTO products(product_id, available_size)
 VALUES(1010101, size_carray_type('SMALL', 'MEDUIM', 'LARGE')); 
 
 
+
+--Insert into table with a nested table
+INSERT INTO table_name (column_name, column_name)
+VALUES (VALUE,
+table_type_name (
+type_name (VALUE, VALUE, ' VALUE '),
+type_name (VALUE, VALUE, ' VALUE '),
+type_name (VALUE, VALUE, ' VALUE ')) 
+);
+
+
+-- Example
+INSERT INTO invoices
+(invoice_number, company_id, billing_date, invoice_item)
+VALUES (10007, 30, '01-OCT-2021',
+invoice_item_table_type(
+invoice_item_type('GREEN','SQL','15-JUL-2022',NULL,1250),
+invoice_item_type('ADAMS','PHP','08-JUL-2022',NULL,1250))
+);
+
+
+
+/* . Must use table alias and object attribyte
+. Extract individual attributes of object
+
+SELECT alias.column_name.attribute_name FROM table_name alias; 
+SELECT s.address, s.address.city FROM sites s;
+
+S.ADDRESS.STREET      
+3 PLAXE DE LA REPUBLIQUE
+16000 PENSYLAVANIA
+22 TRAFALGAR SQUARE
+
+S.ADDRESS.CITY
+PARIS   
+KATHMANDU
+LONDON
+
+*/
+
+SELECT column_name.refrence_column_name
+FROM table_name;
+
+SELECT instructor_id, address FROM instructors;
+
+
+SELECT columnname.DEREF(reference_column)
+FROM table_name;
+
+SELECT instructor_id,DEREF(address)
+FROM instructors; 
+
+
+ SELECT s.site_id,c.room_number,c.capacity
+ FROM sites s, TABLE(s.classrooms) c
+ WHERE s.site_id = 1;
