@@ -5,7 +5,7 @@ CREATE TABLE contact_details (
 );
 
 ALTER TABLE contact_details
-ADD CONSTRAINT pk_contact_details
+ADD CONSTRAINT pk_contact_details 
  PRIMARY KEY (phone_no);
 
  INSERT INTO contact_details (phone_no, email, social_link)
@@ -13,7 +13,12 @@ ADD CONSTRAINT pk_contact_details
 
  SELECT * FROM contact_details
  WHERE phone_no = 9843168286
- AND email = 'dipeshpandey20@gmail.com';
+ AND email = 'dipeshpandey20@gmail.com';  
+
+
+SELECT NUMBER, VARCHAR2,
+FROM tablename
+WHERE attribute > ALL (value_1, value_2);
 
 
 
@@ -89,4 +94,6 @@ WHERE price > 10
 AND price < 30; 
 
 
-order of execution of queries:  
+SELECT column, column FROM tablename
+UNION
+SELECT column, column FROM tablename;
