@@ -10,7 +10,7 @@ FROM THE(
     SELECT invoice_item
     FROM invoices
     WHERE invoice_number = 10007) i;
-
+ 
 
 SELECT SUM(balance), dept
 FROM staff
